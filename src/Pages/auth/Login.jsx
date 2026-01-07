@@ -34,13 +34,20 @@ export const Login = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const validateForm = () => {
-    const newErrors = {};
-    if (!formData.email) newErrors.email = "Email is required";
-    if (!formData.password) newErrors.password = "Password is required";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+ const validateForm = () => {
+  if (!formData.email) {
+    toast.error("Email is required");
+    return false;
+  }
+
+  if (!formData.password) {
+    toast.error("Password is required");
+    return false;
+  }
+
+  return true;
+};
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -78,17 +85,12 @@ export const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-
     <div className="login-container">
       <div className="login-wrapper">
         <div className="login-card">
           <div className="login-header">
             <div className="header-logo">
-              <img
-                src={logo}
-                alt="Company Logo"
-                className="logo-image"
-              />
+              <img src={logo} alt="Company Logo" className="logo-image" />
             </div>
             <div className="header-text">
               <h1>Welcome to</h1>
@@ -106,10 +108,10 @@ export const Login = () => {
               <div className="form-grid_login">
                 <div className="form-field">
                   <label className="form-label">
-                    User Id <span className="required">*</span>
+                    Email ID<span className="required">*</span>
                   </label>
                   <input
-                    type="password"
+                    type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}

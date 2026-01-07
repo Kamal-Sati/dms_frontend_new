@@ -17,12 +17,12 @@ export const ResetPassword = () => {
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // useEffect(() => {
-  //   if (!token || !email) {
-  //     toast.error("Invalid reset link");
-  //     navigate("/");
-  //   }
-  // }, [token, email, navigate]);
+  useEffect(() => {
+    if (!token || !email) {
+      toast.error("Invalid reset link");
+      navigate("/");
+    }
+  }, [token, email, navigate]);
 
   const submit = async (e) => {
     e.preventDefault();

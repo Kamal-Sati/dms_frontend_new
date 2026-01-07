@@ -4,6 +4,8 @@ import api from "../../services/api";
 import OtpInput from "../../components/OtpInput";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../../assets/css/login.css";
+import logo from "../../assets/images/AutozCrave.png";
+
 
 export default function VerifyEmailOtp() {
   const formatTime = (seconds) => {
@@ -93,7 +95,7 @@ export default function VerifyEmailOtp() {
           <div className="login-header">
             <div className="header-logo">
               <img
-                src="/Image/AutozCrave.png"
+                src={logo}
                 alt="AutozCrave"
                 className="logo-image"
               />
